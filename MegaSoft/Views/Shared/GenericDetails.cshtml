@@ -1,0 +1,115 @@
+﻿@model MegaSoft.Models.ComponentBase
+
+@{
+    ViewData["Title"] = ViewBag.PageTitle ?? "Подробности";
+    var type = Model?.GetType();
+    var props = type?.GetProperties();
+}
+
+<link rel="stylesheet" href="~/css/crud.css" />
+
+<section class="details-view container py-5">
+    <div class="card shadow-lg rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <!-- 🖼 Левая часть: изображение -->
+            <div class="col-md-5 text-center bg-light p-4 d-flex align-items-center justify-content-center">
+                @{
+                    var imageProp = type?.GetProperty("ImagePath");
+                    var imagePath = imageProp?.GetValue(Model)?.ToString();
+                }
+
+                @if (!string.IsNullOrEmpty(imagePath))
+                {
+                    <img src="@imagePath" alt="Фото товара" class="img-fluid rounded-4 shadow-sm" style="max-height: 350px;" />
+                }
+                else
+                {
+                    <div class="text-muted fst-italic">📷 Изображение отсутствует</div>
+                }
+            </div>
+
+            <!-- 🧾 Правая часть: описание -->
+            <div class="col-md-7 p-5">
+                <h2 class="fw-bold text-custom-orange mb-4">
+                    🔍 Подробности о товаре
+                </h2>
+
+                <dl class="row">
+                    @if (props != null)
+                    {
+                        foreach (var prop in props)
+                        {
+                            // Пропускаем ненужные поля
+                            if (prop.Name is "ImagePath" or "Producer" or "HomePcs" or "UserPcs" or "Id")
+                                continue;
+                            var value = prop.GetValue(Model);
+
+                            // 💡 Если поле — ProducerId, показываем название производителя
+                            if (prop.Name == "ProducerId" && Model?.Producer != null)
+                            {
+                                <dt class="col-sm-4 fw-semibold text-secondary">Производитель</dt>
+                                <dd class="col-sm-8">
+                                    <span class="text-dark fw-semibold">@Model.Producer.ProducerName</span>
+                                </dd>
+                                continue;
+                            }
+
+                            <dt class="col-sm-4 fw-semibold text-secondary">@prop.Name</dt>
+                            <dd class="col-sm-8">
+                                @if (prop.Name == "Price")
+                                {
+                                    <span class="fw-bold text-success fs-5">@($"{value:N2} TJS")</span>
+                                }
+                                else if (prop.Name == "Quantity")
+                                {
+                                    if (value is int q && q > 0)
+                                    {
+                                        <span class="badge bg-success px-3 py-2">Есть в наличии</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger px-3 py-2">Нет в наличии</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span>@(value ?? "—")</span>
+                                }
+
+
+                            </dd>
+                        }
+                    }
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                        <input type="hidden" name="productId" value="@Model!.Id" />
+                        <input type="hidden" name="name" value="@Model!.Name" />
+                        <input type="hidden" name="price" value="@Model!.Price" />
+                        <button type="submit" class="btn btn-success btn-sm mt-2">
+                            🛒 В корзину
+                        </button>
+                    </form>
+                </dl>
+
+
+                <!-- 🔗 Ссылки -->
+                <div class="mt-4 d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-arrow-left"></i> Назад
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@type?.GetProperty("Id")?.GetValue(Model)" class="btn btn-warning me-2">
+                                ✏️ Редактировать
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@type?.GetProperty("Id")?.GetValue(Model)" class="btn btn-danger">
+                                🗑 Удалить
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

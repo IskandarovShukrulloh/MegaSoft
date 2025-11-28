@@ -1,0 +1,33 @@
+﻿.cart-section {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+}
+
+.table th {
+    background-color: #212529 !important;
+    color: white !important;
+}
+
+.custom-pc-row {
+    background-color: #f2fff2 !important;
+    transition: 0.3s ease;
+}
+
+    .custom-pc-row:hover {
+        background-color: #e3ffe3 !important;
+        transform: scale(1.01);
+    }
+
+.btn-outline-danger {
+    transition: all 0.2s ease;
+}
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: #fff;
+    }
+
+.text-custom-orange {
+    color: #ff7a00 !important;
+}

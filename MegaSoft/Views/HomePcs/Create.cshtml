@@ -1,0 +1,133 @@
+﻿@using MegaSoft.Models.Computers
+@model HomePc
+
+@{
+    ViewData["Title"] = "Добавить ПК";
+}
+
+<link rel="stylesheet" href="~/css/crud.css" />
+
+<section class="edit-section py-5">
+    <div class="container">
+        <div class="card shadow-sm p-4">
+            <h2 class="section-title text-custom-orange mb-4">
+                <i class="bi bi-pc-display me-2"></i> Добавить новый ПК
+            </h2>
+            <hr />
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                <div class="row g-4">
+                    <!-- Цена -->
+                    <div class="col-md-4">
+                        <label asp-for="Price" class="form-label">Цена</label>
+                        <input asp-for="Price" class="form-control" placeholder="0.00" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Объем накопителя -->
+                    <div class="col-md-4">
+                        <label asp-for="PcStorage" class="form-label">Объем накопителя</label>
+                        <input asp-for="PcStorage" class="form-control" placeholder="Например: 512GB SSD + 1TB HDD" />
+                        <span asp-validation-for="PcStorage" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Изображение -->
+                    <div class="col-md-4">
+                        <label asp-for="ImagePath" class="form-label">Изображение ПК</label>
+                        <input asp-for="ImagePath" type="file" class="form-control" accept="image/*" />
+                        <small class="text-muted">Форматы: jpg, png — до 2 МБ</small>
+                        <span asp-validation-for="ImagePath" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Клавиатура -->
+                    <div class="col-md-4">
+                        <label asp-for="KeyboardId" class="form-label">Клавиатура</label>
+                        <select asp-for="KeyboardId" class="form-select" asp-items="ViewBag.KeyboardId">
+                            <option disabled selected value="">-- Выберите клавиатуру --</option>
+                        </select>
+                        <span asp-validation-for="KeyboardId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Мышь -->
+                    <div class="col-md-4">
+                        <label asp-for="MouseId" class="form-label">Мышь</label>
+                        <select asp-for="MouseId" class="form-select" asp-items="ViewBag.MouseId">
+                            <option disabled selected value="">-- Выберите мышь --</option>
+                        </select>
+                        <span asp-validation-for="MouseId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Коврик -->
+                    <div class="col-md-4">
+                        <label asp-for="MousepadId" class="form-label">Коврик для мыши</label>
+                        <select asp-for="MousepadId" class="form-select" asp-items="ViewBag.MousepadId">
+                            <option disabled selected value="">-- Выберите коврик --</option>
+                        </select>
+                        <span asp-validation-for="MousepadId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Монитор -->
+                    <div class="col-md-4">
+                        <label asp-for="MonitorId" class="form-label">Монитор</label>
+                        <select asp-for="MonitorId" class="form-select" asp-items="ViewBag.MonitorId">
+                            <option disabled selected value="">-- Выберите монитор --</option>
+                        </select>
+                        <span asp-validation-for="MonitorId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Процессор -->
+                    <div class="col-md-4">
+                        <label asp-for="CPUID" class="form-label">Процессор (CPU)</label>
+                        <select asp-for="CPUID" class="form-select" asp-items="ViewBag.CPUID">
+                            <option disabled selected value="">-- Выберите процессор --</option>
+                        </select>
+                        <span asp-validation-for="CPUID" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Видеокарта -->
+                    <div class="col-md-4">
+                        <label asp-for="GPUID" class="form-label">Видеокарта (GPU)</label>
+                        <select asp-for="GPUID" class="form-select" asp-items="ViewBag.GPUID">
+                            <option disabled selected value="">-- Выберите видеокарту --</option>
+                        </select>
+                        <span asp-validation-for="GPUID" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Корпус -->
+                    <div class="col-md-4">
+                        <label asp-for="CaseBlockId" class="form-label">Корпус</label>
+                        <select asp-for="CaseBlockId" class="form-select" asp-items="ViewBag.CaseBlockId">
+                            <option disabled selected value="">-- Выберите корпус --</option>
+                        </select>
+                        <span asp-validation-for="CaseBlockId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Материнская плата -->
+                    <div class="col-md-4">
+                        <label asp-for="MotherboardId" class="form-label">Материнская плата</label>
+                        <select asp-for="MotherboardId" class="form-select" asp-items="ViewBag.MotherboardId">
+                            <option disabled selected value="">-- Выберите материнскую плату --</option>
+                        </select>
+                        <span asp-validation-for="MotherboardId" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-arrow-left"></i> Назад к списку
+                    </a>
+                    <button type="submit" class="btn btn-primary px-5">
+                        <i class="bi bi-save"></i> Сохранить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

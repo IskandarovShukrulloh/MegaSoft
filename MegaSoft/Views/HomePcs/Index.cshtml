@@ -1,0 +1,85 @@
+﻿@using System.Globalization
+@using MegaSoft.Models.Computers
+@model IEnumerable<HomePc>
+
+@{
+    ViewData["Title"] = "Сборки ПК";
+}
+<link rel="stylesheet" href="~/css/crud.css" />
+
+<section class="edit-section py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title text-custom-orange">
+                <i class="bi bi-pc-display me-2"></i> Готовые сборки ПК
+            </h2>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Добавить
+                </a>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                Пока нет сборок. Добавьте новую!
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card shadow-sm h-100 p-3">
+                            <img src="@item.ImagePath"
+                                 alt="@item.CaseBlock?.Name"
+                                 class="img-fluid rounded mb-3"
+                                 style="height: 220px; object-fit: cover;" />
+
+                            <h5 class="fw-bold">@item.Price.ToString("N2", CultureInfo.InvariantCulture) <sup class="text-muted">TJS</sup></h5>
+                            <p class="text-muted mb-2 small">@item.PcStorage</p>
+
+                            <ul class="list-unstyled small mb-3">
+                                <li><i class="bi bi-cpu text-custom-orange"></i> CPU: <strong>@item.CPU?.Name</strong></li>
+                                <li><i class="bi bi-gpu-card text-custom-orange"></i> GPU: <strong>@item.GPU?.Name</strong></li>
+                                <li><i class="bi bi-display text-custom-orange"></i> Monitor: <strong>@item.Monitor?.Name</strong></li>
+                            </ul>
+
+                            <div class="d-flex justify-content-between mt-auto">
+                                <a asp-action="Details" asp-route-id="@item.PcId" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i> Подробнее
+                                </a>
+
+                                    <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                        <input type="hidden" name="productId" value="@item.PcId" />
+                                    <input type="hidden" name="name" value="Сборка ПК @item.PcStorage" />
+                                        <input type="hidden" name="price" value="@item.Price" />
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            🛒 В корзину
+                                        </button>
+                                    </form>
+
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <div class="btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.PcId" class="btn btn-outline-success btn-sm">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.PcId" class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

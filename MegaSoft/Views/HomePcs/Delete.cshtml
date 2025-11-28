@@ -1,0 +1,66 @@
+﻿@using MegaSoft.Models.Computers
+@model HomePc
+
+@{
+    ViewData["Title"] = "Удалить ПК";
+}
+
+<link rel="stylesheet" href="~/css/crud.css" />
+
+<section class="edit-section py-5">
+    <div class="container">
+        <div class="card p-4 shadow-sm text-center">
+            <h2 class="section-title text-danger mb-4">
+                <i class="bi bi-trash"></i> Удаление сборки ПК
+            </h2>
+
+            <p class="lead">Вы уверены, что хотите удалить этот ПК?</p>
+
+            <img src="@Model.ImagePath" alt="@Model.CaseBlock?.Name" class="img-thumbnail shadow-sm my-3" width="180" />
+            <p class="fw-bold mb-0">@Model.Price.ToString("N2") TJS</p>
+            <small class="text-muted">@Model.PcStorage</small>
+
+            <hr class="my-4" />
+
+            <div class="text-start mx-auto" style="max-width: 600px;">
+                <dl class="row">
+                    <dt class="col-sm-5">Клавиатура</dt>
+                    <dd class="col-sm-7">@Model.Keyboard?.Name</dd>
+
+                    <dt class="col-sm-5">Мышь</dt>
+                    <dd class="col-sm-7">@Model.Mouse?.Name</dd>
+
+                    <dt class="col-sm-5">Коврик</dt>
+                    <dd class="col-sm-7">@Model.Mousepad?.Name</dd>
+
+                    <dt class="col-sm-5">Монитор</dt>
+                    <dd class="col-sm-7">@Model.Monitor?.Name</dd>
+
+                    <dt class="col-sm-5">Процессор (CPU)</dt>
+                    <dd class="col-sm-7">@Model.CPU?.Name</dd>
+
+                    <dt class="col-sm-5">Видеокарта (GPU)</dt>
+                    <dd class="col-sm-7">@Model.GPU?.Name</dd>
+
+                    <dt class="col-sm-5">Корпус</dt>
+                    <dd class="col-sm-7">@Model.CaseBlock?.Name</dd>
+
+                    <dt class="col-sm-5">Материнская плата</dt>
+                    <dd class="col-sm-7">@Model.Motherboard?.Name</dd>
+                </dl>
+            </div>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="PcId" />
+                <div class="d-flex justify-content-center gap-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        Отмена
+                    </a>
+                    <button type="submit" class="btn btn-danger px-4">
+                        Удалить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

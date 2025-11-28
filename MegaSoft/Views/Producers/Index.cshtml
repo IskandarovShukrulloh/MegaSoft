@@ -1,0 +1,39 @@
+﻿@model IEnumerable<MegaSoft.Models.Producer>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<link rel="stylesheet" href="~/css/crud.css" />
+<h1>Index</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProducerName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProducerName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ProducerId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ProducerId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProducerId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

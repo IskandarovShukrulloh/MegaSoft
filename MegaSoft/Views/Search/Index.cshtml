@@ -1,0 +1,250 @@
+﻿@model SearchResultViewModel
+
+@{
+    ViewData["Title"] = "Результаты поиска";
+}
+
+<h2>Результаты поиска: <span class="text-primary">"@Model.Query"</span></h2>
+<hr />
+
+@if (
+    !Model.GPUs.Any() &&
+    !Model.CPUs.Any() &&
+    !Model.Mice.Any() &&
+    !Model.Other.Any() &&
+    !Model.Laptops.Any() &&
+    !Model.Monitors.Any() &&
+    !Model.Storages.Any() &&
+    !Model.Mousepads.Any() &&
+    !Model.Keyboards.Any() &&
+    !Model.CaseBlocks.Any() &&
+    !Model.Motherboards.Any())
+{
+    <p class="text-muted">Ничего не найдено 😕</p>
+}
+else
+{
+    <div class="search-results">
+
+        @* 🔹 Видеокарты *@
+        @if (Model.GPUs.Any())
+        {
+            <h4 class="mt-4">Видеокарты</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.GPUs)
+                {
+                    <a asp-controller="GPUs" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Процессоры *@
+        @if (Model.CPUs.Any())
+        {
+            <h4 class="mt-4">Процессоры</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.CPUs)
+                {
+                    <a asp-controller="CPUs" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Ноутбуки *@
+        @if (Model.Laptops.Any())
+        {
+            <h4 class="mt-4">Ноутбуки</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Laptops)
+                {
+                    <a asp-controller="Laptops" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Материнские платы *@
+        @if (Model.Motherboards.Any())
+        {
+            <h4 class="mt-4">Материнские платы</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Motherboards)
+                {
+                    <a asp-controller="Motherboards" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Клавиатуры *@
+        @if (Model.Keyboards.Any())
+        {
+            <h4 class="mt-4">Клавиатуры</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Keyboards)
+                {
+                    <a asp-controller="Keyboards" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Мыши *@
+        @if (Model.Mice.Any())
+        {
+            <h4 class="mt-4">Мыши</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Mice)
+                {
+                    <a asp-controller="Mice" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Мониторы *@
+        @if (Model.Monitors.Any())
+        {
+            <h4 class="mt-4">Мониторы</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Monitors)
+                {
+                    <a asp-controller="Monitors" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Накопители *@
+        @if (Model.Storages.Any())
+        {
+            <h4 class="mt-4">Накопители</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Storages)
+                {
+                    <a asp-controller="Storages" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Коврики *@
+        @if (Model.Mousepads.Any())
+        {
+            <h4 class="mt-4">Коврики для мыши</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Mousepads)
+                {
+                    <a asp-controller="Mousepads" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Корпуса *@
+        @if (Model.CaseBlocks.Any())
+        {
+            <h4 class="mt-4">Корпуса</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.CaseBlocks)
+                {
+                    <a asp-controller="CaseBlocks" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+        @* 🔹 Прочее *@
+        @if (Model.Other.Any())
+        {
+            <h4 class="mt-4">Прочие товары</h4>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var item in Model.Other)
+                {
+                    <a asp-controller="Others" asp-action="Details" asp-route-id="@item.Id"
+                       class="text-decoration-none text-dark card shadow-sm border-0"
+                       style="width: 200px;">
+                        <img src="@item.ImagePath" alt="@item.Name" class="card-img-top p-2" style="height: 150px; object-fit: contain;" />
+                        <div class="card-body text-center">
+                            <div class="fw-semibold">@item.Name</div>
+                            <div class="text-success">@($"{item.Price:0.00} TJS")</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+
+    </div>
+}

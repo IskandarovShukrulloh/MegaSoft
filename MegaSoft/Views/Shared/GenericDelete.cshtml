@@ -1,0 +1,68 @@
+﻿@model MegaSoft.Models.ComponentBase
+
+@{
+    ViewData["Title"] = ViewBag.PageTitle ?? "Удаление товара";
+    var type = Model?.GetType();
+    var props = type?.GetProperties();
+    var idProp = type?.GetProperty("Id");
+    var idValue = idProp?.GetValue(Model);
+}
+
+<link rel="stylesheet" href="~/css/crud.css" />
+
+<section class="delete-view container py-5">
+    <div class="card shadow-lg rounded-4 border-0 overflow-hidden">
+        <div class="row g-0 align-items-center">
+            <!-- ⚠️ Левая часть: предупреждение -->
+            <div class="col-md-5 bg-danger text-white text-center p-4 d-flex flex-column justify-content-center">
+                <i class="bi bi-exclamation-triangle display-1 mb-3"></i>
+                <h3 class="fw-bold mb-2">Подтверждение удаления</h3>
+                <p class="small">Вы уверены, что хотите удалить этот элемент? Это действие необратимо.</p>
+            </div>
+
+            <!-- 📋 Правая часть: данные о товаре -->
+            <div class="col-md-7 p-4 bg-light">
+                <h4 class="fw-bold text-danger mb-4">🗑 Товар на удаление</h4>
+
+                <dl class="row">
+                    @if (props != null)
+                    {
+                        foreach (var prop in props)
+                        {
+                            if (prop.Name is "ImagePath" or "Producer") continue;
+
+                            var value = prop.GetValue(Model);
+                            <dt class="col-sm-4 fw-semibold text-secondary">@prop.Name</dt>
+                            <dd class="col-sm-8">
+                                @if (prop.Name == "Price")
+                                {
+                                    <span class="fw-bold text-success">@($"{value:N2} TJS")</span>
+                                }
+                                else if (prop.Name == "Quantity")
+                                {
+                                    <span class="fw-bold text-dark">@value шт.</span>
+                                }
+                                else
+                                {
+                                    <span>@(value ?? "—")</span>
+                                }
+                            </dd>
+                        }
+                    }
+                </dl>
+
+                <form asp-action="DeleteConfirmed" method="post">
+                    <input type="hidden" name="id" value="@idValue" />
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-arrow-left"></i> Отмена
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="bi bi-trash-fill"></i> Удалить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

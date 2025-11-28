@@ -1,0 +1,41 @@
+﻿@model MegaSoft.Models.Computers.Laptop
+<link rel="stylesheet" href="~/css/crud.css" />
+
+<section class="edit-section py-5">
+    <div class="container">
+        <div class="card p-4 shadow-sm text-center">
+            <h2 class="section-title text-danger mb-4">
+                <i class="bi bi-trash"></i> Удаление ноутбука
+            </h2>
+            <p class="lead">Вы уверены, что хотите удалить <strong>@Model.Name</strong>?</p>
+
+            <img src="@Model.ImagePath" alt="@Model.Name" class="img-thumbnail shadow-sm my-3" width="180" />
+
+            <dl class="row justify-content-center text-start mt-4">
+                <dt class="col-sm-3">Описание</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Цена</dt>
+                <dd class="col-sm-9">@Model.Price.ToString("N2") TJS</dd>
+
+                <dt class="col-sm-3">Количество</dt>
+                <dd class="col-sm-9">@Model.Quantity</dd>
+
+                <dt class="col-sm-3">Производитель</dt>
+                <dd class="col-sm-9">@Model.Producer?.ProducerName</dd>
+            </dl>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-center gap-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        Отмена
+                    </a>
+                    <button type="submit" class="btn btn-danger px-4">
+                        Удалить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

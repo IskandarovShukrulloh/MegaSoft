@@ -1,0 +1,58 @@
+﻿/* ====================== HEADER ======================= */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+}
+
+.navbar-brand strong {
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.text-custom-red {
+    color: #ff5252 !important;
+}
+
+.text-custom-orange {
+    color: #ffb347 !important;
+}
+
+.border-custom-orange {
+    border-color: #ffb347 !important;
+}
+
+.btn-outline-light:hover {
+    background-color: #ffb347;
+    color: #000 !important;
+    transition: 0.2s ease-in;
+}
+
+/* ====================== FOOTER ======================= */
+footer {
+    background-color: #121212;
+}
+
+    footer a:hover {
+        color: #ffb347 !important;
+        transition: 0.2s ease;
+    }
+
+    footer .bi {
+        font-size: 1.2rem;
+        vertical-align: middle;
+        margin-right: 8px;
+    }
+
+/* ====================== RESPONSIVE ======================= */
+@media (max-width: 992px) {
+    .search-bar {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand strong {
+        font-size: 1.2rem;
+    }
+}

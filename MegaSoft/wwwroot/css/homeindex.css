@@ -1,0 +1,190 @@
+﻿/* === Основные цвета бренда === */
+:root {
+    --ms-red: #C91C4A;
+    --ms-green: #9AD628;
+    --ms-bg: #f5f7fa;
+    --ms-text-dark: #1e1e1e;
+    --ms-text-muted: #70798b;
+}
+
+/* === Общие настройки === */
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: var(--ms-text-dark);
+    background-color: var(--ms-bg);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    color: var(--ms-text-dark);
+}
+
+/* === Hero Section === */
+.hero-section {
+    min-height: 50vh;
+    background: linear-gradient(135deg, rgba(201, 28, 74, 0.05), rgba(154, 214, 40, 0.05));
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 80px 0;
+    position: relative;
+}
+
+.brand-text {
+    color: var(--ms-red);
+    position: relative;
+    font-weight: 800;
+}
+
+    .brand-text::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--ms-red), var(--ms-green));
+        border-radius: 2px;
+        opacity: 0.7;
+    }
+
+/* === Кнопки === */
+.btn-gradient {
+    background: linear-gradient(90deg, var(--ms-red), var(--ms-green));
+    border: none;
+    color: #fff !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-gradient:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(201, 28, 74, 0.3);
+    }
+
+.btn-outline-dark {
+    border: 2px solid var(--ms-red);
+    color: var(--ms-red);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-outline-dark:hover {
+        background: var(--ms-red);
+        color: #fff;
+    }
+
+/* === Features === */
+.features {
+    background: #fff;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+    .feature-card i {
+        color: var(--ms-green);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(201, 28, 74, 0.08);
+    }
+
+/* === CTA Section === */
+.cta-section {
+    background: linear-gradient(90deg, rgba(201, 28, 74, 0.05), rgba(154, 214, 40, 0.05));
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 80px 0;
+}
+
+    .cta-section h2 {
+        color: var(--ms-red);
+    }
+
+/* === Анимации === */
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s forwards ease-out;
+}
+
+.delay-0 {
+    animation-delay: 0s;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+/* === Hover эффекты для кнопок === */
+.btn-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-glow::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+        transform: scale(0);
+        transition: transform 0.4s ease;
+    }
+
+    .btn-glow:hover::before {
+        transform: scale(1);
+    }
+
+/* === Мелочи === */
+.text-muted {
+    color: var(--ms-text-muted) !important;
+}
+
+.text-custom-orange {
+    color: var(--ms-red);
+}
+
+/* === Адаптивность === */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 20px;
+    }
+
+    .display-3 {
+        font-size: 2.2rem;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+        padding: 10px 16px;
+    }
+}

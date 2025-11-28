@@ -1,0 +1,88 @@
+﻿@using System.Globalization
+@model MegaSoft.Models.ViewModels.ProductCategoriesViewModel
+
+@{
+    ViewData["Title"] = "Все товары";
+}
+
+<link rel="stylesheet" href="~/css/getAll.css" />
+
+<section class="all-products py-5">
+    <div class="container">
+        <h1 class="text-center fw-bold mb-5 text-dark">
+            🛍 Все товары MegaSoft
+        </h1>
+
+        <!-- ⚙️ КОМПЛЕКТУЮЩИЕ -->
+        @if (Model.CPUs?.Any() == true || Model.GPUs?.Any() == true)
+        {
+            <div class="category-block mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-semibold text-custom-orange">⚙️ Комплектующие</h3>
+                </div>
+                <div class="row g-4">
+                    @foreach (var cpu in Model.CPUs?.Take(3) ?? Enumerable.Empty<MegaSoft.Models.Components.CPU>())
+                    {
+                        <partial name="_ProductCardPartial" model="cpu" />
+                    }
+                    @foreach (var gpu in Model.GPUs?.Take(3) ?? Enumerable.Empty<MegaSoft.Models.Components.GPU>())
+                    {
+                        <partial name="_ProductCardPartial" model="gpu" />
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- 🖱️ ПЕРИФЕРИЯ -->
+        @if (Model.Mice?.Any() == true || Model.Keyboards?.Any() == true)
+        {
+            <div class="category-block mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-semibold text-custom-orange">🖱️ Периферия</h3>
+                </div>
+                <div class="row g-4">
+                    @foreach (var mouse in Model.Mice?.Take(3) ?? Enumerable.Empty<MegaSoft.Models.Accessories.Mouse>())
+                    {
+                        <partial name="_ProductCardPartial" model="mouse" />
+                    }
+                    @foreach (var keyboard in Model.Keyboards?.Take(3) ?? Enumerable.Empty<MegaSoft.Models.Accessories.Keyboard>())
+                    {
+                        <partial name="_ProductCardPartial" model="keyboard" />
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- 💻 НОУТБУКИ -->
+        @if (Model.Laptops?.Any() == true)
+        {
+            <div class="category-block mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-semibold text-custom-orange">💻 Ноутбуки</h3>
+                </div>
+                <div class="row g-4">
+                    @foreach (var laptop in Model.Laptops.Take(2))
+                    {
+                        <partial name="_ProductCardPartial" model="laptop" />
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- 🖥 ГОТОВЫЕ ПК -->
+        @if (Model.HomePcs?.Any() == true)
+        {
+            <div class="category-block mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-semibold text-custom-orange">🖥 Готовые ПК</h3>
+                </div>
+                <div class="row g-4">
+                    @foreach (var pc in Model.HomePcs.Take(0))
+                    {
+                        <partial name="_ProductCardPartial" model="pc" />
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

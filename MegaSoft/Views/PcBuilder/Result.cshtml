@@ -1,0 +1,15 @@
+﻿@model MegaSoft.Models.Computers.PcBuilder
+@{
+    ViewData["Title"] = "Сборка готова!";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+        <h2 class="text-custom-orange mb-4">🎉 Ваша сборка готова!</h2>
+        <p class="fs-5">Общая стоимость: <strong>@Model.TotalPrice.ToString("0.00") TJS</strong></p>
+
+        <a asp-controller="Cart" asp-action="AddFromBuild" asp-route-id="@Model.Id" class="btn btn-success mt-3">
+            🛒 Добавить в корзину
+        </a>
+    </div>
+</div>

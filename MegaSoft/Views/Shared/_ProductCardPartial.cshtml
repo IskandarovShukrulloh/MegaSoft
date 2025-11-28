@@ -1,0 +1,94 @@
+﻿@using System.Globalization
+@model dynamic
+
+@{
+    // Получаем имя контроллера по типу модели
+    string controllerName = Model.GetType().Name switch
+    {
+        "Keyboard" => "Keyboards",
+        "Mouse" => "Mice",
+        "CaseBlock" => "CaseBlocks",
+        "GPU" => "GPUs",
+        "CPU" => "CPUs",
+        "Motherboard" => "Motherboards",
+        "Monitor" => "Monitors",
+        _ => "Home"
+    };
+}
+
+<div class="col-sm-6 col-md-4 col-lg-3">
+    <div class="card product-card shadow-sm border-0 h-100">
+        <img src="@Model.ImagePath" class="card-img-top" alt="@Model.Name" />
+        <div class="card-body text-center">
+            <h6 class="fw-bold text-dark text-truncate">@Model.Name</h6>
+            <p class="small text-muted mb-2">
+                @Model.Price.ToString("N2", CultureInfo.InvariantCulture)
+                <sup>TJS</sup>
+            </p>
+
+            <div class="d-grid gap-2">
+                <a asp-controller="@controllerName"
+                   asp-action="Details"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-sm btn-outline-primary">
+                    Подробнее
+                </a>
+                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <input type="hidden" name="name" value="@Model.Name" />
+                    <input type="hidden" name="price" value="@Model.Price" />
+                    <button type="submit" class="btn btn-success btn-sm">
+                        🛒 В корзину
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease-in-out;
+        background-color: #fff;
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            height: 200px;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+    .btn-outline-primary {
+        border-color: #ffb347;
+        color: #ffb347;
+        font-weight: 600;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #ffb347;
+            color: #111;
+        }
+
+    .btn-warning {
+        background-color: #ffb347;
+        border: none;
+        color: #111;
+        font-weight: 600;
+    }
+
+        .btn-warning:hover {
+            background-color: #ffc965;
+            transform: scale(1.03);
+        }
+</style>

@@ -1,0 +1,92 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Профиль";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<link rel="stylesheet" href="~/css/manage.css" />
+
+<div class="profile-container">
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-card">
+        <h2 class="fw-bold mb-4 text-gradient text-center">Профиль пользователя</h2>
+
+        <partial name="_StatusMessage" for="StatusMessage" />
+
+        <form id="profile-form" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="row g-4 align-items-center mb-4">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.Input.ProfilePicture))
+                    {
+                        <img id="currentAvatar" src="/uploads/@Model.Input.ProfilePicture"
+                             class="profile-avatar" alt="Avatar" />
+                    }
+                    else
+                    {
+                        <div class="profile-avatar-placeholder">
+                            @Model.Username?.Substring(0, 1).ToUpper()
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-8">
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.FullName" class="form-control shadow-sm" placeholder="Введите имя" />
+                        <label asp-for="Input.FullName">Имя</label>
+                        <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Username" class="form-control shadow-sm" disabled />
+                        <label asp-for="Username">Email / Логин</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.PhoneNumber" class="form-control shadow-sm" placeholder="+992..." />
+                        <label asp-for="Input.PhoneNumber">Телефон</label>
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Аватар</label>
+                        <input asp-for="Input.ImageFile" class="form-control" accept="image/*" id="avatarInput" />
+                        <small class="text-muted">Форматы: jpg, png — до 2 МБ</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button id="update-profile-button" type="submit" class="btn btn-gradient px-4">
+                    💾 Сохранить
+                </button>
+                <a asp-page="./Index" class="btn btn-outline-light px-4">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const avatarInput = document.getElementById('avatarInput');
+        if (avatarInput) {
+            avatarInput.addEventListener('change', e => {
+                const f = e.target.files[0];
+                if (!f) return;
+                const img = document.getElementById('currentAvatar');
+                const placeholder = document.querySelector('.profile-avatar-placeholder');
+                if (img) {
+                    img.src = URL.createObjectURL(f);
+                } else if (placeholder) {
+                    const newImg = document.createElement('img');
+                    newImg.id = 'currentAvatar';
+                    newImg.className = 'profile-avatar';
+                    newImg.src = URL.createObjectURL(f);
+                    placeholder.replaceWith(newImg);
+                }
+            });
+        }
+    </script>
+}

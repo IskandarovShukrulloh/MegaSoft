@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<link rel="stylesheet" href="~/css/homeindex.css" />
+
+<section class="hero-section text-center text-dark d-flex align-items-center justify-content-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3 fade-up delay-0">
+            Добро пожаловать в <span class="brand-text">MegaSoft</span> 💻
+        </h1>
+        <p class="lead mb-4 fade-up delay-1">
+            Технологии будущего — уже сегодня. Комплектующие, сборки, аксессуары и ноутбуки по отличным ценам.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 mt-4 fade-up delay-2">
+            <a asp-controller="HomePcs" asp-action="Index" class="btn btn-gradient btn-lg">
+                <i class="bi bi-cpu"></i> Посмотреть сборки
+            </a>
+            <a asp-controller="Products" asp-action="GetAll" class="btn btn-outline-dark btn-lg border-2">
+                <i class="bi bi-cart"></i> Все товары
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features py-5 bg-light text-center">
+    <div class="container">
+        <h2 class="fw-bold mb-5 text-dark fade-up delay-0">Почему выбирают нас</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 h-100 shadow-sm hover-rise">
+                    <i class="bi bi-truck display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold mb-2">Быстрая доставка</h5>
+                    <p class="text-muted small">Доставляем технику по всему Таджикистану — быстро и надёжно.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 h-100 shadow-sm hover-rise">
+                    <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold mb-2">Гарантия качества</h5>
+                    <p class="text-muted small">Мы работаем только с проверенными поставщиками и брендами.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 h-100 shadow-sm hover-rise">
+                    <i class="bi bi-headset display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold mb-2">Поддержка 24/7</h5>
+                    <p class="text-muted small">Наши специалисты всегда готовы помочь вам с выбором и заказом.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* <section class="cta-section text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-3 fade-up delay-0">Хочешь собрать идеальный ПК
+            <span style="color: red; font-weight: 900;">со скидкой</span>?</h2>
+        <p class="lead mb-4 fade-up delay-1">
+            Только в MegaSoft — ты можешь собрать свой собственный компьютер из лучших комплектующих!
+        </p>
+        <a asp-controller="PcBuilder" asp-action="Build" class="btn btn-outline-dark btn-lg fade-up delay-2">
+            <i class="bi bi-tools"></i> Собрать ПК
+        </a>
+    </div>
+</section> *@

@@ -1,0 +1,55 @@
+﻿@model MegaSoft.Models.Computers.PcBuilder
+@{
+    ViewData["Title"] = "Собери свой ПК";
+}
+
+<h2 class="text-center text-custom-orange mb-4">💻 Собери свой ПК</h2>
+
+<form asp-action="Build" method="post" class="card shadow p-4 mx-auto" style="max-width:700px;">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label>Процессор</label>
+            <select asp-for="CPUId" class="form-select" asp-items="ViewBag.CPUs"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Материнская плата</label>
+            <select asp-for="MotherboardId" class="form-select" asp-items="ViewBag.Motherboards"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Видеокарта</label>
+            <select asp-for="GPUId" class="form-select" asp-items="ViewBag.GPUs"></select>
+        </div>
+        <div class="col-md-6">
+            <label>ОЗУ</label>
+            <select asp-for="RAMId" class="form-select" asp-items="ViewBag.RAMs"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Накопитель</label>
+            <select asp-for="StorageId" class="form-select" asp-items="ViewBag.Storages"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Корпус</label>
+            <select asp-for="CaseBlockId" class="form-select" asp-items="ViewBag.CaseBlocks"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Монитор</label>
+            <select asp-for="MonitorId" class="form-select" asp-items="ViewBag.Monitors"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Клавиатура</label>
+            <select asp-for="KeyboardId" class="form-select" asp-items="ViewBag.Keyboards"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Мышь</label>
+            <select asp-for="MouseId" class="form-select" asp-items="ViewBag.Mice"></select>
+        </div>
+        <div class="col-md-6">
+            <label>Коврик</label>
+            <select asp-for="MousepadId" class="form-select" asp-items="ViewBag.Mousepads"></select>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <button type="submit" class="btn btn-primary px-4">💾 Сохранить сборку</button>
+    </div>
+</form>

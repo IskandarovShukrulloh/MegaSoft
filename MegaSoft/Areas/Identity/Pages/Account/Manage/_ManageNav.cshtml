@@ -1,0 +1,35 @@
+﻿@inject SignInManager<AppUser> SignInManager
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+
+<link rel="stylesheet" href="~/css/manage.css" />
+
+<ul class="list-unstyled m-0">
+    <li class="manage-link @ManageNavPages.IndexNavClass(ViewContext)">
+        <a asp-page="./Index"><i class="bi bi-person-circle me-2"></i> Профиль</a>
+    </li>
+
+    <li class="manage-link @ManageNavPages.EmailNavClass(ViewContext)">
+        <a asp-page="./Email"><i class="bi bi-envelope-paper me-2"></i> Электронная почта</a>
+    </li>
+
+    <li class="manage-link @ManageNavPages.ChangePasswordNavClass(ViewContext)">
+        <a asp-page="./ChangePassword"><i class="bi bi-lock-fill me-2"></i> Пароль</a>
+    </li>
+
+    @if (hasExternalLogins)
+    {
+        <li class="manage-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)">
+            <a asp-page="./ExternalLogins"><i class="bi bi-globe me-2"></i> Внешние входы</a>
+        </li>
+    }
+
+    <li class="manage-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)">
+        <a asp-page="./TwoFactorAuthentication"><i class="bi bi-shield-lock me-2"></i> Двухфакторная аутентификация</a>
+    </li>
+
+    <li class="manage-link @ManageNavPages.PersonalDataNavClass(ViewContext)">
+        <a asp-page="./PersonalData"><i class="bi bi-person-vcard me-2"></i> Персональные данные</a>
+    </li>
+</ul>
