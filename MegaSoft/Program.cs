@@ -26,7 +26,7 @@ builder.Services.AddControllersWithViews();
 // Опционально: поддержка локализации
 // builder.Services.Configure<RequestLocalizationOptions>(options => { ... });
 
-// Опционально: логирование
+// логирование
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 
@@ -50,7 +50,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-app.UseRequestLocalization(); // если используешь локализацию
+app.UseRequestLocalization(); // если используется локализация
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -9,8 +9,9 @@ namespace MegaSoft.Models.ViewModels
         public IEnumerable<CPU>? CPUs { get; set; }
         public IEnumerable<GPU>? GPUs { get; set; }
         public IEnumerable<Mouse>? Mice { get; set; }
-        public IEnumerable<Keyboard>? Keyboards { get; set; }
         public IEnumerable<Laptop>? Laptops { get; set; }
         public IEnumerable<HomePc>? HomePcs { get; set; }
+        public IEnumerable<Keyboard>? Keyboards { get; set; }
+
     }
 }

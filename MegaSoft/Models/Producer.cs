@@ -14,12 +14,13 @@ namespace MegaSoft.Models
         [StringLength(100, MinimumLength = 2)]
         public required string ProducerName { get; set; }
 
-        public ICollection<Laptop> Laptops { get; set; } = new List<Laptop>();
         public ICollection<CPU> CPUs { get; set; } = new List<CPU>();
         public ICollection<GPU> GPUs { get; set; } = new List<GPU>();
+        public ICollection<Laptop> Laptops { get; set; } = new List<Laptop>();
         public ICollection<Storage> Storages { get; set; } = new List<Storage>();
         public ICollection<Motherboard> Motherboards { get; set; } = new List<Motherboard>();
         public ICollection<Components.Monitor> Monitors { get; set; } = new List<Components.Monitor>();
+
 
         //                  Components ---> Accessories
         public ICollection<Mouse> Mice { get; set; } = new List<Mouse>();
